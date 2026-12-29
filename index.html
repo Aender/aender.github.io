@@ -48,7 +48,12 @@ nav.top .lang button{border:0;background:none;color:#fff;font:700 13px/1 var(--t
 nav.top .lang button[aria-pressed=true]{background:#fff;color:var(--blue)}
 nav.top .right{display:flex;align-items:center;gap:8px;min-width:0}
 nav.top .links{scrollbar-width:none}nav.top .links::-webkit-scrollbar{display:none}
-@media(max-width:600px){nav.top .links a{padding:10px 7px;font-size:14px}nav.top .lang button{padding:7px 8px}}
+@media(max-width:720px){html{scroll-padding-top:116px}
+nav.top .in{flex-wrap:wrap;row-gap:2px;padding-block:8px 4px;min-height:0}
+nav.top .right{display:contents}
+nav.top .lang{order:2;margin-left:auto}
+nav.top .links{order:3;flex:1 0 100%;margin-left:-12px}
+nav.top .links a{padding:10px 12px;font-size:15px}}
 
 
 /* hero */
