@@ -260,12 +260,7 @@ nav.top .links a{padding:10px 12px;font-size:15px}}
 .stack100 i{display:block;height:100%}
 .gl2{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#4b4a53}
 .gl2 span{display:inline-flex;align-items:center;gap:6px}.gl2 span i{width:10px;height:10px;border-radius:50%}
-.stock{list-style:none;margin:0;padding:0}
-.stock li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(24,23,29,.07);font-size:14px}
-.stock li:last-child{border:0}
-.stock .q{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:#ffe9e2;color:#b42318;flex:none}
-.stock .q.z{background:#18171d;color:#fff}
-.stock button{border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.8);border-radius:99px;padding:0 14px;min-height:36px;font-size:12px;font-weight:700;flex:none;color:#18171d}
+.stock{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;column-gap:10px}.stock li{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;row-gap:6px;padding:8px 0;border-bottom:1px solid rgba(24,23,29,.07);font-size:14px}.stock li:last-child{border:0}.stock .t{min-width:0;overflow-wrap:anywhere}.stock .a{color:#6a6873}.stock .q{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:#ffe9e2;color:#b42318;justify-self:start;white-space:nowrap}.stock .q.z{background:#18171d;color:#fff}.stock button{border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.8);border-radius:99px;padding:0 14px;min-height:36px;font-size:12px;font-weight:700;white-space:nowrap;justify-self:end;color:#18171d}.card:has(>.stock){container-type:inline-size}@container (max-width:460px){.stock{grid-template-columns:max-content minmax(0,1fr) max-content}.stock .t{grid-column:1/-1}.stock button{grid-column:3}}
 .dock{display:grid;gap:10px;max-width:600px;margin:18px auto 4px}
 .dock .crow{border-radius:30px;padding:6px}
 .cfield{flex:1;text-align:left;border:0;background:transparent;font:15px var(--t);color:#5a5963;min-height:42px;padding:0 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -400,6 +395,12 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .cols .c span{display:none}
 .tabcap em,.kbd{display:none}
 .dtop .gend{width:100%;justify-content:space-between}
+.tool:not(.before) .ttop .gend .circ,.tool:not(.before) .ttop .gpill .ico{display:none}
+.tool:not(.before) .ttop .gpill{padding-left:16px}
+.tool:not(.before) .acts{display:grid;grid-template-columns:auto minmax(0,1fr);width:100%;border-radius:26px}
+.tool:not(.before) .acts .b1{justify-content:center;height:auto;min-height:42px;text-align:center;line-height:1.15;padding-block:6px}
+.tool:not(.before) .acts .b1.p{grid-column:1/-1;padding-right:5px}
+.kpi b{font-size:20px;white-space:nowrap}.kpi em{display:block;line-height:1.3;margin-top:4px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -768,7 +769,7 @@ $('top5').innerHTML=d.top.map(([t,a,n])=>`<li><span class="t">${esc(t)} <small>�
 $('gbar').innerHTML=d.gen.map(([g,v],i)=>`<i style="width:${v}%;background:${gc[i]}" title="${t(g)} ${v}%"></i>`).join('');
 $('gl').innerHTML=d.gen.map(([g,v],i)=>`<span><i style="background:${gc[i]}"></i>${t(g)} ${v}%</span>`).join('');
 }
-function drawStock(){$('stock').innerHTML=stock.map(([t,a,q])=>`<li><span>${esc(t)} <span style="color:#6a6873">· ${esc(a)}</span></span><span style="display:flex;gap:8px;align-items:center"><span class="q${q?'':' z'}">${q?q+' '+tr('un.'):tr('Esgotado')}</span><button type="button" data-r="${esc(t)}">${tr('Repor')}</button></span></li>`).join('')}
+function drawStock(){$('stock').innerHTML=stock.map(([t,a,q])=>`<li><span class="t">${esc(t)} <span class="a">· ${esc(a)}</span></span><span class="q${q?'':' z'}">${q?q+' '+tr('un.'):tr('Esgotado')}</span><button type="button" data-r="${esc(t)}">${tr('Repor')}</button></li>`).join('')}
 drawStock();
 $('stock').addEventListener('click',e=>{const b=e.target.closest('button');if(b)toast(t('Pedido de reposição de "{x}" criado (simulação).').replace('{x}',b.dataset.r))});
 document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));cur=b.dataset.p;draw(cur)}));
